@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>SOWANA — макеты главной страницы</title>
+<style>
+  :root { --ink:#14202a; --soft:#5b6b78; --line:#e7e2d8; --bg:#f7f4ee; --accent:#2f4a3c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.5; }
+  .wrap { max-width:940px; margin:0 auto; padding:64px 24px 80px; }
+  header { margin-bottom:44px; }
+  .brand { font-weight:800; font-size:26px; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; }
+  .dot { width:11px; height:11px; border-radius:50%; background:var(--accent); }
+  h1 { font-size:clamp(28px,4.4vw,40px); letter-spacing:-.02em; margin:28px 0 10px; }
+  .lead { color:var(--soft); font-size:18px; max-width:620px; margin:0; }
+  .grid { display:grid; gap:20px; grid-template-columns:1fr; margin-top:40px; }
+  @media (min-width:720px){ .grid { grid-template-columns:repeat(3,1fr); } }
+  .card { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:18px;
+    padding:26px 24px; text-decoration:none; color:inherit; transition:transform .18s ease, box-shadow .18s ease; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 16px 34px rgba(20,32,42,.10); }
+  .card:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .tag { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .card h2 { font-size:20px; margin:12px 0 6px; letter-spacing:-.01em; }
+  .card p { margin:0 0 20px; color:var(--soft); font-size:14.5px; flex:1; }
+  .go { font-weight:700; font-size:14.5px; color:var(--accent); display:inline-flex; align-items:center; gap:7px; }
+  .go svg { transition:transform .18s ease; }
+  .card:hover .go svg { transform:translateX(4px); }
+  footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); color:var(--soft); font-size:13.5px; }
+  footer b { color:var(--ink); font-weight:600; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span>SOWANA</div>
+      <h1>Макеты главной страницы</h1>
+      <p class="lead">Три разных направления дизайна для сайта SOWANA — регистрация и сопровождение компаний в Эстонии с 2012 года. Русский язык по умолчанию, переключатель RU / EE в шапке каждой версии.</p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="direction-a.html">
+        <span class="tag">Вариант A</span>
+        <h2>Чёткий и надёжный</h2>
+        <p>Финтех-стиль: чистый интерфейс, живая карточка «Статус компании», анимация чисел.</p>
+        <span class="go">Открыть <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card" href="direction-b.html">
+        <span class="tag">Вариант B</span>
+        <h2>Премиальное сопровождение</h2>
+        <p>Редакционный, бутиковый стиль: крупная типографика, цитата партнёра, спокойные анимации.</p>
+        <span class="go">Открыть <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card" href="direction-c.html">
+        <span class="tag">Вариант C</span>
+        <h2>Без головной боли</h2>
+        <p>Тёплый, ориентированный на конверсию: калькулятор в герое, отзывы, FAQ.</p>
+        <span class="go">Открыть <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </main>
+
+    <footer>
+      <b>Sowana OÜ</b> · Karu tn 14-8, Tallinn 10120 · +372 552 00 78 · info@sowana.ee · Рег. код 12275593 · Лицензия FIU 000209<br>
+      Макеты — черновой вариант для обсуждения. Фото и видео: Unsplash, Pexels.
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOWANA — регистрация и сопровождение компаний в Эстонии с 2012 года</title>
+<meta name="description" content="Sowana OÜ — регистрация OÜ, готовые компании, бухгалтерия и ликвидация в Эстонии. Лицензия FIU 000209. Таллинн, Москва, Санкт-Петербург." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FAFBFC;
+    --surface: #FFFFFF;
+    --ink: #0A1F44;
+    --ink-soft: #47536B;
+    --ink-mute: #6B7688;
+    --accent: #2563EB;
+    --accent-dk: #1E4FCC;
+    --accent-soft: #EEF3FE;
+    --emerald: #0E9F6E;
+    --emerald-soft: #E6F6EF;
+    --border: #E6EAF0;
+    --border-strong: #D6DCE7;
+    --shadow-sm: 0 1px 2px rgba(10, 31, 68, 0.04), 0 1px 3px rgba(10, 31, 68, 0.06);
+    --shadow-md: 0 4px 12px rgba(10, 31, 68, 0.06), 0 2px 4px rgba(10, 31, 68, 0.04);
+    --shadow-lg: 0 20px 48px rgba(10, 31, 68, 0.12), 0 6px 16px rgba(10, 31, 68, 0.06);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --maxw: 1160px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .num, .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  a { color: inherit; text-decoration: none; }
+
+  h1, h2, h3 { letter-spacing: -0.022em; line-height: 1.12; color: var(--ink); }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 600; font-size: 0.95rem;
+    padding: 12px 20px; border-radius: 10px; cursor: pointer;
+    border: 1px solid transparent; transition: transform .12s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: var(--shadow-sm); }
+  .btn-primary:hover { background: var(--accent-dk); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-sm { padding: 9px 15px; font-size: 0.9rem; }
+  @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250, 251, 252, 0.82);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { display: flex; align-items: center; gap: 24px; height: 66px; }
+  .brand { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.04em; color: var(--ink); display: flex; align-items: center; gap: 9px; }
+  .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .nav { display: flex; align-items: center; gap: 4px; margin-left: 12px; }
+  .nav a { padding: 8px 12px; border-radius: 8px; color: var(--ink-soft); font-weight: 500; font-size: 0.94rem; transition: color .15s, background .15s; }
+  .nav a:hover { color: var(--ink); background: var(--accent-soft); }
+  .header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+  .lang-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 9px; overflow: hidden; background: var(--surface); }
+  .lang-toggle button {
+    font: inherit; font-weight: 600; font-size: 0.82rem; padding: 7px 11px; border: none; background: transparent;
+    color: var(--ink-mute); cursor: pointer; transition: background .15s, color .15s;
+  }
+  .lang-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  .menu-btn { display: none; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 9px; padding: 8px; cursor: pointer; color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 72px 0 40px; position: relative; overflow: hidden; }
+  .hero > .wrap { position: relative; z-index: 2; }
+
+  /* Hero background video + overlay */
+  .hero-media {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden;
+    /* intentional fallback if the video never loads */
+    background:
+      radial-gradient(120% 90% at 82% 8%, rgba(14,159,110,0.10), transparent 55%),
+      radial-gradient(120% 90% at 12% 0%, rgba(37,99,235,0.10), transparent 55%),
+      var(--bg);
+    background-size: cover; background-position: center;
+  }
+  .hero-media video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  /* Near-white gradient overlay — strongest on the left where the copy sits,
+     keeps text + dashboard card at AA contrast over the footage. */
+  .hero-media::after {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(90deg, rgba(250,251,252,0.95) 0%, rgba(250,251,252,0.78) 44%, rgba(250,251,252,0.38) 100%),
+      linear-gradient(180deg, rgba(250,251,252,0.32) 0%, rgba(250,251,252,0.55) 100%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media video { display: none; }
+    .hero-media {
+      background-image:
+        radial-gradient(120% 90% at 82% 8%, rgba(14,159,110,0.10), transparent 55%),
+        radial-gradient(120% 90% at 12% 0%, rgba(37,99,235,0.10), transparent 55%),
+        url("https://images.pexels.com/videos/3209211/free-video-3209211.jpg");
+    }
+  }
+
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 100px; letter-spacing: -0.01em; }
+  .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin: 20px 0 18px; }
+  .hero p.sub { font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--ink-soft); max-width: 32em; margin-bottom: 28px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 0.85rem; font-weight: 500; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--border); border-radius: 100px; padding: 7px 13px; box-shadow: var(--shadow-sm); }
+  .chip svg { color: var(--emerald); flex-shrink: 0; }
+
+  /* Dashboard card */
+  .dash {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: var(--shadow-lg); padding: 22px; position: relative; overflow: hidden;
+  }
+  .dash::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--emerald)); }
+  .dash-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .dash-head h2 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; }
+  .dash-live { display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 600; color: var(--emerald); }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); position: relative; }
+  .pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--emerald); animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .55; } 70%,100% { transform: scale(3); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pulse-dot::after { animation: none; } }
+
+  .spark-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .spark-card .lab { font-size: 0.78rem; color: var(--ink-mute); font-weight: 500; }
+  .spark-card .val { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+  .spark-card .delta { font-size: 0.78rem; font-weight: 600; color: var(--emerald); display: inline-flex; align-items: center; gap: 4px; }
+  .spark { width: 100%; height: 46px; display: block; margin-top: 10px; }
+  .spark polyline { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .spark .dash-line { stroke-dasharray: 260; stroke-dashoffset: 0; animation: draw 6s ease-in-out infinite alternate; }
+  @keyframes draw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: -20; } }
+  @media (prefers-reduced-motion: reduce) { .spark .dash-line { animation: none; } }
+  .spark-fill { fill: url(#sparkGrad); opacity: .12; }
+
+  .dash-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--border); }
+  .dash-row:first-of-type { border-top: none; }
+  .dash-row .l { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--ink-soft); font-weight: 500; }
+  .badge-ok { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--emerald); background: var(--emerald-soft); padding: 4px 10px; border-radius: 100px; }
+  .badge-due { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+  .icon-circ { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; }
+  .ic-blue { background: var(--accent-soft); color: var(--accent); }
+  .ic-green { background: var(--emerald-soft); color: var(--emerald); }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; }
+  .kpi .lab { font-size: 0.74rem; color: var(--ink-mute); font-weight: 500; }
+  .kpi .val { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 3px; }
+
+  /* Sections */
+  section { padding: 76px 0; }
+  .sec-head { max-width: 40em; margin-bottom: 44px; }
+  .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .sec-head .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .sec-head h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; margin: 12px 0 12px; }
+  .sec-head p { color: var(--ink-soft); font-size: 1.08rem; }
+
+  /* Logo bar */
+  .logobar { padding: 46px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+  .logobar .label { text-align: center; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 26px; }
+  .logos { display: flex; align-items: center; justify-content: center; gap: 40px 56px; flex-wrap: wrap; }
+  .logos svg { color: var(--ink-mute); opacity: 0.72; transition: opacity .2s, color .2s; }
+  .logos svg:hover { opacity: 1; color: var(--ink); }
+
+  /* Stats */
+  .stats { background: var(--ink); color: #fff; border-radius: 0; }
+  .stats .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .stat .n { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+  .stat .n .suf { color: #7FA6FF; }
+  .stat .cap { color: #AEB8CC; font-size: 0.95rem; margin-top: 4px; }
+
+  /* Services */
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .svc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); transition: transform .18s, box-shadow .2s, border-color .2s; }
+  .svc:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+  @media (prefers-reduced-motion: reduce) { .svc:hover { transform: none; } }
+  .svc .ic { width: 46px; height: 46px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 16px; }
+  .svc h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 6px; }
+  .svc p { color: var(--ink-soft); font-size: 0.95rem; }
+  .svc-more { margin-top: 26px; text-align: center; color: var(--ink-mute); font-size: 0.95rem; }
+  .svc-more strong { color: var(--ink-soft); font-weight: 600; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; position: relative; box-shadow: var(--shadow-sm); }
+  .step .no { width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
+  .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+  .step p { color: var(--ink-soft); font-size: 0.93rem; }
+
+  /* Calculator */
+  .calc-wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: stretch; }
+  .calc-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow-sm); }
+  .field { margin-bottom: 22px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 9px; color: var(--ink); }
+  .field .hint { font-weight: 400; color: var(--ink-mute); font-size: 0.85rem; }
+  .field select, .field input[type="number"], .field input[type="text"], .field input[type="email"], .field textarea {
+    width: 100%; font: inherit; font-size: 0.95rem; padding: 11px 13px; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); color: var(--ink); transition: border-color .15s, box-shadow .15s;
+  }
+  .field select:focus, .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); height: 6px; }
+  .range-row { display: flex; align-items: center; gap: 14px; }
+  .range-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.05rem; min-width: 2.5ch; text-align: right; }
+  .seg { display: flex; gap: 8px; }
+  .seg label { flex: 1; margin: 0; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: block; text-align: center; padding: 11px 8px; border: 1px solid var(--border-strong); border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--ink-soft); transition: all .15s; }
+  .seg input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dk); }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .calc-check { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; font-size: 0.92rem; color: var(--ink-soft); cursor: pointer; margin-bottom: 0; }
+  .calc-check input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+
+  .calc-out { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+  .calc-out .lab { color: #AEB8CC; font-size: 0.9rem; font-weight: 500; }
+  .calc-out .price { font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; margin: 8px 0; line-height: 1; }
+  .calc-out .price .cur { color: #7FA6FF; font-size: 0.5em; font-weight: 700; }
+  .calc-out .per { color: #AEB8CC; font-size: 1rem; }
+  .calc-break { margin-top: 22px; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 18px; font-size: 0.88rem; }
+  .calc-break div { display: flex; justify-content: space-between; padding: 5px 0; color: #C7CFDE; }
+  .calc-break div span:last-child { font-variant-numeric: tabular-nums; color: #fff; font-weight: 600; }
+  .calc-note { color: #AEB8CC; font-size: 0.82rem; margin-top: 18px; line-height: 1.5; }
+
+  /* Pricing */
+  .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: start; }
+  .tier { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 26px; box-shadow: var(--shadow-sm); position: relative; }
+  .tier.pop { border-color: var(--accent); box-shadow: var(--shadow-md); }
+  .tier .flag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; font-size: 0.76rem; font-weight: 700; padding: 5px 14px; border-radius: 100px; letter-spacing: 0.02em; white-space: nowrap; }
+  .tier h3 { font-size: 1.2rem; font-weight: 700; }
+  .tier .tier-sub { color: var(--ink-mute); font-size: 0.9rem; margin-top: 4px; }
+  .tier .amt { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; margin: 18px 0 2px; font-variant-numeric: tabular-nums; }
+  .tier .amt .cur { color: var(--accent); font-size: 0.42em; vertical-align: super; font-weight: 700; }
+  .tier .amt small { font-size: 0.4em; color: var(--ink-mute); font-weight: 500; letter-spacing: 0; }
+  .tier ul { list-style: none; margin: 22px 0; display: flex; flex-direction: column; gap: 11px; }
+  .tier ul li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.93rem; color: var(--ink-soft); }
+  .tier ul li svg { color: var(--emerald); flex-shrink: 0; margin-top: 2px; }
+  .tier .btn { width: 100%; }
+  .price-foot { text-align: center; margin-top: 26px; color: var(--ink-soft); font-size: 0.98rem; }
+  .price-foot strong { color: var(--ink); font-weight: 700; }
+
+  /* Testimonials */
+  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .test { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+  .test .metric { display: inline-flex; align-self: flex-start; align-items: center; gap: 7px; font-weight: 700; font-size: 0.9rem; color: var(--emerald); background: var(--emerald-soft); padding: 6px 12px; border-radius: 100px; margin-bottom: 16px; }
+  .test .metric .num { font-variant-numeric: tabular-nums; }
+  .test blockquote { font-size: 1.02rem; color: var(--ink); line-height: 1.5; flex: 1; }
+  .test .who { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+  .test .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; flex-shrink: 0; }
+  .test .who .n { font-weight: 600; font-size: 0.92rem; }
+  .test .who .r { color: var(--ink-mute); font-size: 0.85rem; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 44px; align-items: center; }
+  .about-portrait { aspect-ratio: 4/5; border-radius: var(--radius); background: linear-gradient(135deg, var(--accent) 0%, var(--ink) 100%); display: grid; place-items: center; box-shadow: var(--shadow-md); overflow: hidden; }
+  .about-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-portrait .mono { font-size: 4.5rem; font-weight: 800; color: rgba(255,255,255,0.92); letter-spacing: -0.04em; }
+  .about-txt h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 16px; }
+  .about-txt p { color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 16px; }
+  .about-txt .facts { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 22px; }
+  .about-txt .facts .f .n { font-size: 1.5rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .about-txt .facts .f .c { color: var(--ink-mute); font-size: 0.9rem; }
+
+  /* CTA / contact */
+  .cta { background: var(--surface); border-top: 1px solid var(--border); }
+  .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .cta-copy h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 14px; }
+  .cta-copy p { color: var(--ink-soft); font-size: 1.08rem; margin-bottom: 22px; }
+  .cta-contact { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .cta-contact li { display: flex; align-items: center; gap: 12px; color: var(--ink-soft); font-size: 0.98rem; }
+  .cta-contact li svg { color: var(--accent); flex-shrink: 0; }
+  .cta-contact a:hover { color: var(--accent); }
+  .form-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow-sm); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-msg { display: none; align-items: center; gap: 10px; background: var(--emerald-soft); color: #0A6B4A; border: 1px solid #9FDCC3; border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; font-weight: 600; font-size: 0.92rem; }
+  .form-msg.show { display: flex; }
+  .form-err { color: #C0392B; font-size: 0.82rem; margin-top: 5px; display: none; }
+  .field.invalid input, .field.invalid textarea { border-color: #C0392B; }
+  .field.invalid .form-err { display: block; }
+
+  /* Footer */
+  footer { background: var(--ink); color: #C7CFDE; padding: 56px 0 34px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  footer .brand { color: #fff; margin-bottom: 14px; }
+  footer .nap { font-size: 0.92rem; line-height: 1.8; }
+  footer .nap a:hover { color: #fff; }
+  footer h4 { color: #fff; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; font-weight: 700; }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.92rem; }
+  footer ul a:hover { color: #fff; }
+  .socials { display: flex; gap: 12px; margin-top: 16px; }
+  .socials a { width: 38px; height: 38px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18); display: grid; place-items: center; color: #C7CFDE; transition: all .15s; }
+  .socials a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .foot-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.86rem; color: #AEB8CC; }
+  .foot-bottom a:hover { color: #fff; }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none; } }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero-grid, .calc-wrap, .about-grid, .cta-grid { grid-template-columns: 1fr; }
+    .svc-grid, .price-grid, .test-grid { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .stats .stat-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .about-portrait { max-width: 320px; }
+    .hero { padding-top: 48px; }
+  }
+  @media (max-width: 720px) {
+    .nav { display: none; }
+    .menu-btn { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+    .nav.open {
+      display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+      position: absolute; top: 66px; left: 0; right: 0;
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 10px 20px 16px; box-shadow: 0 14px 26px rgba(10,31,68,.10);
+    }
+    .nav.open a { padding: 13px 10px; font-size: 1.02rem; border-radius: 8px; }
+    .header-actions .btn-primary { display: none; }
+    .svc-grid, .price-grid, .test-grid, .steps, .form-row { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+    .hero h1 { font-size: clamp(2.2rem, 8vw, 2.8rem); }
+    .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand" aria-label="SOWANA — на главную"><span class="dot"></span>SOWANA</a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="#uslugi" data-ru="Услуги" data-ee="Teenused">Услуги</a>
+      <a href="#ceny" data-ru="Цены" data-ee="Hinnad">Цены</a>
+      <a href="#kak-rabotaet" data-ru="Как это работает" data-ee="Kuidas töötab">Как это работает</a>
+      <a href="#o-nas" data-ru="О нас" data-ee="Meist">О нас</a>
+      <a href="#kontakty" data-ru="Контакты" data-ee="Kontakt">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Выбор языка / Keele valik">
+        <button id="lang-ru" aria-pressed="true" type="button">RU</button>
+        <button id="lang-ee" aria-pressed="false" type="button">EE</button>
+      </div>
+      <a href="#kontakty" class="btn btn-primary btn-sm" data-ru="Получить консультацию" data-ee="Küsi nõu">Получить консультацию</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/videos/3209211/free-video-3209211.jpg">
+        <source src="https://videos.pexels.com/video-files/3209211/3209211-hd_1920_1080_25fps.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.5 9 9 5.2-.5 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span data-ru="Лицензия FIU 000209 · с 2012 года" data-ee="Litsents FIU 000209 · aastast 2012">Лицензия FIU 000209 · с 2012 года</span>
+        </span>
+        <h1 data-ru="Регистрация и сопровождение компаний в Эстонии" data-ee="Ettevõtete registreerimine ja haldus Eestis">Регистрация и сопровождение компаний в Эстонии</h1>
+        <p class="sub" data-ru="Полный сервис с 2012 года: регистрируем OÜ удалённо, ведём бухгалтерию и сопровождаем бизнес. Прозрачные условия и понятные сроки." data-ee="Täisteenus aastast 2012: registreerime OÜ kaugelt, peame raamatupidamist ja saadame äri. Läbipaistvad tingimused ja selged tähtajad.">Полный сервис с 2012 года: регистрируем OÜ удалённо, ведём бухгалтерию и сопровождаем бизнес. Прозрачные условия и понятные сроки.</p>
+        <div class="hero-ctas">
+          <a href="#kontakty" class="btn btn-primary" data-ru="Получить консультацию" data-ee="Küsi nõu">Получить консультацию</a>
+          <a href="#uslugi" class="btn btn-ghost" data-ru="Смотреть услуги" data-ee="Vaata teenuseid">Смотреть услуги</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="Работаем с 2012 года" data-ee="Tegutseme aastast 2012">Работаем с 2012 года</span></span>
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="Лицензия FIU 000209" data-ee="Litsents FIU 000209">Лицензия FIU 000209</span></span>
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="Регистрация удалённо за 1–3 дня" data-ee="Registreerimine kaugelt 1–3 päevaga">Регистрация удалённо за 1–3 дня</span></span>
+        </div>
+      </div>
+
+      <!-- Dashboard card -->
+      <div class="dash reveal" role="img" aria-label="Пример карточки статуса компании">
+        <div class="dash-head">
+          <h2 data-ru="Статус компании" data-ee="Ettevõtte staatus">Статус компании</h2>
+          <span class="dash-live"><span class="pulse-dot"></span><span data-ru="В реальном времени" data-ee="Reaalajas">В реальном времени</span></span>
+        </div>
+
+        <div class="spark-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+            <div>
+              <div class="lab" data-ru="Оборот · последние 6 месяцев" data-ee="Käive · viimased 6 kuud">Оборот · последние 6 месяцев</div>
+              <div class="val tnum">142 800 €</div>
+            </div>
+            <span class="delta"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="tnum">+12,4%</span></span>
+          </div>
+          <svg class="spark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <polygon class="spark-fill" points="0,32 40,28 80,30 120,20 160,24 200,14 240,16 300,6 300,46 0,46"/>
+            <polyline class="dash-line" points="0,32 40,28 80,30 120,20 160,24 200,14 240,16 300,6"/>
+          </svg>
+        </div>
+
+        <div class="dash-row">
+          <span class="l"><span class="icon-circ ic-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></span><span data-ru="Компания зарегистрирована" data-ee="Ettevõte registreeritud">Компания зарегистрирована</span></span>
+          <span class="badge-ok"><span data-ru="Активна" data-ee="Aktiivne">Активна</span></span>
+        </div>
+        <div class="dash-row">
+          <span class="l"><span class="icon-circ ic-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></span><span data-ru="НДС (KMKR)" data-ee="Käibemaks (KMKR)">НДС (KMKR)</span></span>
+          <span class="badge-ok"><span data-ru="Действует" data-ee="Kehtiv">Действует</span></span>
+        </div>
+        <div class="dash-row">
+          <span class="l"><span class="icon-circ ic-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span data-ru="Годовой отчёт — срок" data-ee="Majandusaasta aruanne — tähtaeg">Годовой отчёт — срок</span></span>
+          <span class="badge-due tnum" data-ru="30 июня 2026" data-ee="30. juuni 2026">30 июня 2026</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="lab" data-ru="Клиентов на сопровождении" data-ee="Kliente teeninduses">Клиентов на сопровождении</div>
+            <div class="val tnum">1 500+</div>
+          </div>
+          <div class="kpi">
+            <div class="lab" data-ru="Отчётов в срок" data-ee="Aruandeid tähtajaks">Отчётов в срок</div>
+            <div class="val tnum">98%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO BAR -->
+  <div class="logobar reveal">
+    <div class="wrap">
+      <p class="label" data-ru="Нам доверяют" data-ee="Meid usaldavad">Нам доверяют</p>
+      <div class="logos">
+        <svg width="128" height="26" viewBox="0 0 128 26" aria-label="TechNord OÜ"><circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="30" y="18" font-family="Inter" font-size="16" font-weight="700" fill="currentColor" letter-spacing="-0.5">TechNord</text></svg>
+        <svg width="120" height="26" viewBox="0 0 120 26" aria-label="Baltic Trade"><rect x="4" y="5" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="28" y="18" font-family="Inter" font-size="16" font-weight="700" fill="currentColor" letter-spacing="-0.5">Baltic</text></svg>
+        <svg width="120" height="26" viewBox="0 0 120 26" aria-label="Nevalux OÜ"><path d="M12 3 4 21h16z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><text x="28" y="18" font-family="Inter" font-size="16" font-weight="700" fill="currentColor" letter-spacing="-0.5">Nevalux</text></svg>
+        <svg width="118" height="26" viewBox="0 0 118 26" aria-label="Aurora Digital"><path d="M13 3v20M4 9l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="18" font-family="Inter" font-size="16" font-weight="700" fill="currentColor" letter-spacing="-0.5">Aurora</text></svg>
+        <svg width="130" height="26" viewBox="0 0 130 26" aria-label="Meridian Logistics"><path d="M4 18 9 6l4 8 4-10 4 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="18" font-family="Inter" font-size="16" font-weight="700" fill="currentColor" letter-spacing="-0.5">Meridian</text></svg>
+        <svg width="118" height="26" viewBox="0 0 118 26" aria-label="NordCraft"><path d="M13 3c5 6 7 9 7 12a7 7 0 1 1-14 0c0-3 2-6 7-12z" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="28" y="18" font-family="Inter" font-size="16" font-weight="700" fill="currentColor" letter-spacing="-0.5">NordCraft</text></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats reveal" aria-label="Статистика">
+    <div class="wrap stat-grid">
+      <div class="stat">
+        <div class="n tnum"><span class="count" data-target="14">0</span></div>
+        <div class="cap" data-ru="лет на рынке" data-ee="aastat turul">лет на рынке</div>
+      </div>
+      <div class="stat">
+        <div class="n tnum"><span class="count" data-target="1500">0</span><span class="suf">+</span></div>
+        <div class="cap" data-ru="зарегистрированных компаний" data-ee="registreeritud ettevõtet">зарегистрированных компаний</div>
+      </div>
+      <div class="stat">
+        <div class="n tnum"><span class="count" data-target="98">0</span><span class="suf">%</span></div>
+        <div class="cap" data-ru="отчётов сдано в срок" data-ee="aruandeid tähtajaks">отчётов сдано в срок</div>
+      </div>
+      <div class="stat">
+        <div class="n tnum"><span class="count" data-target="4.9" data-decimals="1">0</span><span class="suf">/5</span></div>
+        <div class="cap" data-ru="средняя оценка клиентов" data-ee="klientide keskmine hinnang">средняя оценка клиентов</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="uslugi">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-ru="Услуги" data-ee="Teenused">Услуги</span>
+        <h2 data-ru="Всё для вашей компании в Эстонии — под ключ" data-ee="Kõik teie Eesti ettevõtte jaoks — võtmed kätte">Всё для вашей компании в Эстонии — под ключ</h2>
+        <p data-ru="От регистрации и готовых компаний до бухгалтерии и ликвидации — один надёжный партнёр и один контакт." data-ee="Registreerimisest ja valmisettevõtetest raamatupidamise ja likvideerimiseni — üks usaldusväärne partner ja üks kontakt.">От регистрации и готовых компаний до бухгалтерии и ликвидации — один надёжный партнёр и один контакт.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg></div>
+          <h3 data-ru="Регистрация компаний" data-ee="Ettevõtete registreerimine">Регистрация компаний</h3>
+          <p data-ru="Регистрация OÜ в Эстонии удалённо или на месте, под ключ." data-ee="OÜ registreerimine Eestis kaugelt või kohapeal, võtmed kätte.">Регистрация OÜ в Эстонии удалённо или на месте, под ключ.</p>
+        </div>
+        <div class="svc reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+          <h3 data-ru="Готовые компании" data-ee="Valmisettevõtted">Готовые компании</h3>
+          <p data-ru="Продажа готовых (shelf) компаний — с историей и без." data-ee="Valmisettevõtete (shelf) müük — ajalooga ja ilma.">Продажа готовых (shelf) компаний — с историей и без.</p>
+        </div>
+        <div class="svc reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+          <h3 data-ru="Бухгалтерское обслуживание" data-ee="Raamatupidamisteenus">Бухгалтерское обслуживание</h3>
+          <p data-ru="Ведение бухгалтерии, отчёты, KMD/TSD и годовой отчёт." data-ee="Raamatupidamine, aruanded, KMD/TSD ja majandusaasta aruanne.">Ведение бухгалтерии, отчёты, KMD/TSD и годовой отчёт.</p>
+        </div>
+        <div class="svc reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6M10 11v6M14 11v6"/></svg></div>
+          <h3 data-ru="Ликвидация компаний" data-ee="Ettevõtete likvideerimine">Ликвидация компаний</h3>
+          <p data-ru="Сопровождение добровольной ликвидации и закрытия компании." data-ee="Vabatahtliku likvideerimise ja ettevõtte sulgemise saatmine.">Сопровождение добровольной ликвидации и закрытия компании.</p>
+        </div>
+        <div class="svc reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3 data-ru="Юр. адрес и контактное лицо" data-ee="Juriidiline aadress ja kontaktisik">Юр. адрес и контактное лицо</h3>
+          <p data-ru="Юридический адрес и контактное лицо для нерезидентов." data-ee="Juriidiline aadress ja kontaktisik mitteresidentidele.">Юридический адрес и контактное лицо для нерезидентов.</p>
+        </div>
+        <div class="svc reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h3 data-ru="Номера НДС (KMKR) и EORI" data-ee="Käibemaksunumber (KMKR) ja EORI">Номера НДС (KMKR) и EORI</h3>
+          <p data-ru="Постановка на учёт по НДС и получение номера EORI." data-ee="Käibemaksukohustuslaseks registreerimine ja EORI-numbri saamine.">Постановка на учёт по НДС и получение номера EORI.</p>
+        </div>
+      </div>
+      <p class="svc-more reveal" data-ru="Также помогаем: открытие банковского счёта, юридические услуги, регистрация товарного знака, перевод документов и апостиль." data-ee="Aitame ka: pangakonto avamine, õigusteenused, kaubamärgi registreerimine, dokumentide tõlge ja apostill.">Также помогаем: <strong>открытие банковского счёта</strong>, юридические услуги, регистрация товарного знака, перевод документов и апостиль.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="kak-rabotaet">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-ru="Как это работает" data-ee="Kuidas see töötab">Как это работает</span>
+        <h2 data-ru="Понятный путь от первой консультации до готовой компании" data-ee="Selge tee esimesest konsultatsioonist valmis ettevõtteni">Понятный путь от первой консультации до готовой компании</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="no tnum">1</div>
+          <h3 data-ru="Консультация и выбор структуры" data-ee="Konsultatsioon ja struktuuri valik">Консультация и выбор структуры</h3>
+          <p data-ru="Разбираем вашу задачу и подбираем оптимальную структуру компании." data-ee="Analüüsime teie vajadust ja valime sobiva ettevõtte struktuuri.">Разбираем вашу задачу и подбираем оптимальную структуру компании.</p>
+        </div>
+        <div class="step reveal">
+          <div class="no tnum">2</div>
+          <h3 data-ru="Подготовка документов" data-ee="Dokumentide ettevalmistus">Подготовка документов</h3>
+          <p data-ru="Готовим все документы и доверенности — вы подписываете удалённо." data-ee="Valmistame ette kõik dokumendid ja volitused — allkirjastate kaugelt.">Готовим все документы и доверенности — вы подписываете удалённо.</p>
+        </div>
+        <div class="step reveal">
+          <div class="no tnum">3</div>
+          <h3 data-ru="Регистрация в Коммерческом регистре" data-ee="Registreerimine äriregistris">Регистрация в Коммерческом регистре</h3>
+          <p data-ru="Подаём заявление и получаем регистрацию OÜ обычно за 1–3 дня." data-ee="Esitame avalduse ja saame OÜ registreeringu tavaliselt 1–3 päevaga.">Подаём заявление и получаем регистрацию OÜ обычно за 1–3 дня.</p>
+        </div>
+        <div class="step reveal">
+          <div class="no tnum">4</div>
+          <h3 data-ru="Сопровождение и бухгалтерия" data-ee="Haldus ja raamatupidamine">Сопровождение и бухгалтерия</h3>
+          <p data-ru="Ведём отчётность и остаёмся на связи по всем вопросам бизнеса." data-ee="Peame aruandlust ja oleme kättesaadavad kõigis äriküsimustes.">Ведём отчётность и остаёмся на связи по всем вопросам бизнеса.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="kalkulyator">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-ru="Калькулятор" data-ee="Kalkulaator">Калькулятор</span>
+        <h2 data-ru="Рассчитайте стоимость обслуживания" data-ee="Arvutage teenuse maksumus">Рассчитайте стоимость обслуживания</h2>
+        <p data-ru="Прозрачный расчёт — точная стоимость подтверждается в предложении." data-ee="Läbipaistev arvutus — täpne hind kinnitatakse pakkumisel.">Прозрачный расчёт — точная стоимость подтверждается в предложении.</p>
+      </div>
+      <div class="calc-wrap">
+        <form class="calc-form reveal" id="calc" aria-label="Калькулятор стоимости">
+          <div class="field">
+            <label for="volume" data-ru="Объём документов (проводок) в месяц" data-ee="Dokumentide (kannete) maht kuus">Объём документов (проводок) в месяц</label>
+            <select id="volume" name="volume">
+              <option value="mikro" data-ru="до 20" data-ee="kuni 20">до 20</option>
+              <option value="mini" data-ru="21–50" data-ee="21–50" selected>21–50</option>
+              <option value="business" data-ru="51–120" data-ee="51–120">51–120</option>
+              <option value="pro" data-ru="121–500" data-ee="121–500">121–500</option>
+              <option value="custom" data-ru="более 500" data-ee="üle 500">более 500</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="emp" data-ru="Количество сотрудников" data-ee="Töötajate arv">Количество сотрудников</label>
+            <div class="range-row">
+              <input type="range" id="emp" name="emp" min="0" max="30" value="1" aria-describedby="empval" />
+              <span class="range-val" id="empval">1</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="calc-check">
+              <input type="checkbox" id="complex" name="complex" />
+              <span data-ru="Сложный учёт (несколько валют, Stripe/PayPal/Wise, e-commerce, крипто)" data-ee="Keerukas raamatupidamine (mitu valuutat, Stripe/PayPal/Wise, e-pood, krüpto)">Сложный учёт (несколько валют, Stripe/PayPal/Wise, e-commerce, крипто)</span>
+            </label>
+          </div>
+        </form>
+
+        <div class="calc-out reveal" aria-live="polite">
+          <div class="lab"><span data-ru="Ваш пакет" data-ee="Teie pakett">Ваш пакет</span> · <span id="calc-pkg" class="tnum">MINI</span></div>
+          <div class="price"><span class="cur" id="calc-cur">€</span><span id="calc-price" class="tnum">0</span></div>
+          <div class="per" data-ru="в месяц, без НДС" data-ee="kuus, käibemaksuta">в месяц, без НДС</div>
+          <div class="calc-break">
+            <div><span data-ru="Базовая стоимость пакета" data-ee="Paketi baastasu">Базовая стоимость пакета</span><span class="tnum" id="br-base">0 €</span></div>
+            <div><span data-ru="Сотрудники сверх лимита" data-ee="Töötajad üle limiidi">Сотрудники сверх лимита</span><span class="tnum" id="br-emp">0 €</span></div>
+            <div><span data-ru="Сложный учёт (+30%)" data-ee="Keerukas raamatupidamine (+30%)">Сложный учёт (+30%)</span><span class="tnum" id="br-complex">0 €</span></div>
+          </div>
+          <p class="calc-note" data-ru="Ориентировочно. Финальный пакет фиксируется в договоре. Все цены без НДС." data-ee="Orienteeruv. Lõplik pakett fikseeritakse lepingus. Kõik hinnad ilma käibemaksuta.">Ориентировочно. Финальный пакет фиксируется в договоре. Все цены без НДС.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="ceny">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker" data-ru="Цены" data-ee="Hinnad">Цены</span>
+        <h2 data-ru="Прозрачная фиксированная стоимость обслуживания" data-ee="Läbipaistev fikseeritud teenustasu">Прозрачная фиксированная стоимость обслуживания</h2>
+        <p data-ru="Без скрытых платежей. Выберите пакет бухгалтерского сопровождения под ваш бизнес." data-ee="Ilma peidetud tasudeta. Vali raamatupidamise pakett oma ärile.">Без скрытых платежей. Выберите пакет бухгалтерского сопровождения под ваш бизнес.</p>
+      </div>
+      <div class="price-grid">
+        <div class="tier reveal">
+          <h3>MIKRO</h3>
+          <p class="tier-sub" data-ru="Для микро-OÜ с минимальной активностью." data-ee="Mikro-OÜ-dele minimaalse aktiivsusega.">Для микро-OÜ с минимальной активностью.</p>
+          <div class="amt"><span class="cur">€</span>60<small data-ru="/мес" data-ee="/kuu">/мес</small></div>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="до 20 проводок в месяц" data-ee="kuni 20 kannet kuus">до 20 проводок в месяц</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="отчёты KMD, VD и OSS (при обязанности)" data-ee="KMD, VD ja OSS deklaratsioonid (kohustuse korral)">отчёты KMD, VD и OSS (при обязанности)</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="до 2 сотрудников, TSD включён" data-ee="kuni 2 töötajat, TSD sisaldub">до 2 сотрудников, TSD включён</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="консультации до 30 мин/мес" data-ee="konsultatsioonid kuni 30 min/kuus">консультации до 30 мин/мес</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="стандартные справки из EMTA" data-ee="standardtõendid EMTA-st">стандартные справки из EMTA</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="годовой отчёт включён*" data-ee="aastaaruanne sisaldub*">годовой отчёт включён*</span></li>
+          </ul>
+          <a href="#kontakty" class="btn btn-ghost" data-ru="Выбрать MIKRO" data-ee="Vali MIKRO">Выбрать MIKRO</a>
+        </div>
+
+        <div class="tier reveal">
+          <h3>MINI</h3>
+          <p class="tier-sub" data-ru="Для небольших компаний." data-ee="Väikeettevõtetele.">Для небольших компаний.</p>
+          <div class="amt"><span class="cur">€</span>150<small data-ru="/мес" data-ee="/kuu">/мес</small></div>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="до 50 проводок в месяц" data-ee="kuni 50 kannet kuus">до 50 проводок в месяц</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="отчёты KMD, VD и OSS (при обязанности)" data-ee="KMD, VD ja OSS deklaratsioonid (kohustuse korral)">отчёты KMD, VD и OSS (при обязанности)</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="до 2 сотрудников, TSD включён" data-ee="kuni 2 töötajat, TSD sisaldub">до 2 сотрудников, TSD включён</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="консультации до 60 мин/мес" data-ee="konsultatsioonid kuni 60 min/kuus">консультации до 60 мин/мес</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="стандартные справки из EMTA" data-ee="standardtõendid EMTA-st">стандартные справки из EMTA</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="годовой отчёт включён*" data-ee="aastaaruanne sisaldub*">годовой отчёт включён*</span></li>
+          </ul>
+          <a href="#kontakty" class="btn btn-ghost" data-ru="Выбрать MINI" data-ee="Vali MINI">Выбрать MINI</a>
+        </div>
+
+        <div class="tier pop reveal">
+          <span class="flag" data-ru="Рекомендуемый" data-ee="Soovitatud">Рекомендуемый</span>
+          <h3>BUSINESS</h3>
+          <p class="tier-sub" data-ru="Для активных компаний с регулярной поддержкой." data-ee="Aktiivsetele ettevõtetele regulaarse toega.">Для активных компаний с регулярной поддержкой.</p>
+          <div class="amt"><span class="cur">€</span>250<small data-ru="/мес" data-ee="/kuu">/мес</small></div>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="до 120 проводок в месяц" data-ee="kuni 120 kannet kuus">до 120 проводок в месяц</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="отчёты KMD, VD и OSS (при обязанности)" data-ee="KMD, VD ja OSS deklaratsioonid (kohustuse korral)">отчёты KMD, VD и OSS (при обязанности)</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="до 2 сотрудников, TSD включён" data-ee="kuni 2 töötajat, TSD sisaldub">до 2 сотрудников, TSD включён</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="консультации до 120 мин/мес" data-ee="konsultatsioonid kuni 120 min/kuus">консультации до 120 мин/мес</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="стандартные справки из EMTA" data-ee="standardtõendid EMTA-st">стандартные справки из EMTA</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="годовой отчёт включён*" data-ee="aastaaruanne sisaldub*">годовой отчёт включён*</span></li>
+          </ul>
+          <a href="#kontakty" class="btn btn-primary" data-ru="Выбрать BUSINESS" data-ee="Vali BUSINESS">Выбрать BUSINESS</a>
+        </div>
+
+        <div class="tier reveal">
+          <h3>PRO</h3>
+          <p class="tier-sub" data-ru="Для большого объёма документов." data-ee="Suure dokumendimahuga ettevõtetele.">Для большого объёма документов.</p>
+          <div class="amt"><span class="cur">€</span>390<small data-ru="/мес" data-ee="/kuu">/мес</small></div>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="до 500 проводок в месяц" data-ee="kuni 500 kannet kuus">до 500 проводок в месяц</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="отчёты KMD, VD и OSS (при обязанности)" data-ee="KMD, VD ja OSS deklaratsioonid (kohustuse korral)">отчёты KMD, VD и OSS (при обязанности)</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="до 2 сотрудников, TSD включён" data-ee="kuni 2 töötajat, TSD sisaldub">до 2 сотрудников, TSD включён</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="консультации до 3 часов/мес" data-ee="konsultatsioonid kuni 3 tundi/kuus">консультации до 3 часов/мес</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="стандартные справки из EMTA" data-ee="standardtõendid EMTA-st">стандартные справки из EMTA</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span data-ru="годовой отчёт включён*" data-ee="aastaaruanne sisaldub*">годовой отчёт включён*</span></li>
+          </ul>
+          <a href="#kontakty" class="btn btn-ghost" data-ru="Выбрать PRO" data-ee="Vali PRO">Выбрать PRO</a>
+        </div>
+      </div>
+      <p class="price-foot reveal" data-ru="* Годовой отчёт включён при обслуживании в течение полного финансового года. Все цены без НДС. Дополнительная консультация — 75 €/час, дополнительный сотрудник сверх лимита — 25 €/мес." data-ee="* Aastaaruanne sisaldub täismajandusaasta teenindamisel. Kõik hinnad ilma käibemaksuta. Lisakonsultatsioon — 75 €/tund, lisatöötaja üle limiidi — 25 €/kuu.">* Годовой отчёт включён при обслуживании в течение полного финансового года. Все цены без НДС. Дополнительная консультация — 75 €/час, дополнительный сотрудник сверх лимита — 25 €/мес.</p>
+      <p class="price-foot reveal" data-ru="Регистрация VAT/EORI — 100 € · Учётная политика — 120 € · Статотчёт — 50 €/отчёт · Консультация — 75 €/час · Доп. сотрудник — 25 €/мес. Все цены без НДС." data-ee="KMKR/EORI registreerimine — 100 € · Arvestuspoliitika — 120 € · Statistikaaruanne — 50 €/aruanne · Konsultatsioon — 75 €/tund · Lisatöötaja — 25 €/kuu. Kõik hinnad ilma käibemaksuta.">Регистрация VAT/EORI — 100 € · Учётная политика — 120 € · Статотчёт — 50 €/отчёт · Консультация — 75 €/час · Доп. сотрудник — 25 €/мес. Все цены без НДС.</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="otzyvy">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-ru="Отзывы" data-ee="Klientide lood">Отзывы</span>
+        <h2 data-ru="Измеримые результаты, а не обещания" data-ee="Mõõdetavad tulemused, mitte lubadused">Измеримые результаты, а не обещания</h2>
+      </div>
+      <div class="test-grid">
+        <div class="test reveal">
+          <span class="metric"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-ru="Компания за 2 дня удалённо" data-ee="Ettevõte 2 päevaga kaugelt">Компания за <span class="num">2</span> дня удалённо</span></span>
+          <blockquote data-ru="&bdquo;Зарегистрировали компанию за два дня, полностью удалённо — я даже не приезжал в Эстонию. Всё чётко, без лишней бюрократии.&ldquo;" data-ee="&bdquo;Registreerisid ettevõtte kahe päevaga, täielikult kaugelt — ma ei tulnudki Eestisse. Kõik selge, ilma liigse bürokraatiata.&ldquo;">&bdquo;Зарегистрировали компанию за два дня, полностью удалённо — я даже не приезжал в Эстонию. Всё чётко, без лишней бюрократии.&ldquo;</blockquote>
+          <div class="who"><span class="avatar">ДС</span><div><div class="n">Дмитрий Соколов</div><div class="r" data-ru="основатель, TechNord OÜ" data-ee="asutaja, TechNord OÜ">основатель, TechNord OÜ</div></div></div>
+        </div>
+        <div class="test reveal">
+          <span class="metric"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span data-ru="Номер НДС за 5 дней" data-ee="Käibemaksunumber 5 päevaga">Номер НДС за <span class="num">5</span> дней</span></span>
+          <blockquote data-ru="&bdquo;Помогли получить номер НДС и EORI и наладили бухгалтерию с нуля. Отчёты сдаются вовремя, вопросов к налоговой нет.&ldquo;" data-ee="&bdquo;Aitasid saada käibemaksunumbri ja EORI ning panid raamatupidamise nullist üles. Aruanded esitatakse õigel ajal, maksuametiga probleeme pole.&ldquo;">&bdquo;Помогли получить номер НДС и EORI и наладили бухгалтерию с нуля. Отчёты сдаются вовремя, вопросов к налоговой нет.&ldquo;</blockquote>
+          <div class="who"><span class="avatar">ЕК</span><div><div class="n">Елена Ковалёва</div><div class="r" data-ru="директор, Baltic Trade OÜ" data-ee="juht, Baltic Trade OÜ">директор, Baltic Trade OÜ</div></div></div>
+        </div>
+        <div class="test reveal">
+          <span class="metric"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.5 9 9 5.2-.5 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg><span data-ru="0 просрочек за 3 года" data-ee="0 hilinemist 3 aastaga"><span class="num">0</span> просрочек за <span class="num">3</span> года</span></span>
+          <blockquote data-ru="&bdquo;Ведут нашу бухгалтерию третий год — ни одной просрочки по отчётам. А ликвидацию второй фирмы провели спокойно и по закону.&ldquo;" data-ee="&bdquo;Peavad meie raamatupidamist kolmandat aastat — mitte ühtegi hilinenud aruannet. Ja teise firma likvideerimise viisid rahulikult ja seaduse järgi.&ldquo;">&bdquo;Ведут нашу бухгалтерию третий год — ни одной просрочки по отчётам. А ликвидацию второй фирмы провели спокойно и по закону.&ldquo;</blockquote>
+          <div class="who"><span class="avatar">АН</span><div><div class="n">Артём Новак</div><div class="r" data-ru="владелец, Nevalux OÜ" data-ee="omanik, Nevalux OÜ">владелец, Nevalux OÜ</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="o-nas">
+    <div class="wrap about-grid">
+      <div class="about-portrait reveal">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1100&q=80&auto=format&fit=crop" loading="lazy" width="1100" height="1375" alt="Команда SOWANA за работой" data-ru-alt="Команда SOWANA за работой" data-ee-alt="SOWANA meeskond tööl" />
+      </div>
+      <div class="about-txt reveal">
+        <span class="kicker" style="color:var(--accent);font-weight:700;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;" data-ru="О нас" data-ee="Meist">О нас</span>
+        <h2 data-ru="Команда, которая знает эстонский бизнес изнутри с 2012 года" data-ee="Meeskond, kes tunneb Eesti äri seestpoolt aastast 2012">Команда, которая знает эстонский бизнес изнутри с 2012 года</h2>
+        <p data-ru="Sowana OÜ работает на рынке Эстонии с 2012 года. Мы держим лицензию FIU 000209 и являемся членом Эстонской торгово-промышленной палаты — для клиентов это гарантия соответствия требованиям и прозрачности." data-ee="Sowana OÜ tegutseb Eesti turul aastast 2012. Meil on litsents FIU 000209 ja oleme Eesti Kaubandus-Tööstuskoja liige — klientidele on see nõuetele vastavuse ja läbipaistvuse tagatis.">Sowana OÜ работает на рынке Эстонии с 2012 года. Мы держим лицензию FIU 000209 и являемся членом Эстонской торгово-промышленной палаты — для клиентов это гарантия соответствия требованиям и прозрачности.</p>
+        <p data-ru="У нас есть представительства в Таллинне, Москве и Санкт-Петербурге, поэтому мы говорим с клиентами на одном языке и решаем вопросы там, где вам удобно. В 2022 году компания отмечена статусом «Успешное предприятие Эстонии»." data-ee="Meil on esindused Tallinnas, Moskvas ja Peterburis, seega räägime klientidega ühist keelt ja lahendame küsimusi seal, kus teile mugav. 2022. aastal pälvis ettevõte tunnustuse „Eesti edukas ettevõte“.">У нас есть представительства в Таллинне, Москве и Санкт-Петербурге, поэтому мы говорим с клиентами на одном языке и решаем вопросы там, где вам удобно. В 2022 году компания отмечена статусом «Успешное предприятие Эстонии».</p>
+        <div class="facts">
+          <div class="f"><div class="n tnum">14</div><div class="c" data-ru="лет на рынке" data-ee="aastat turul">лет на рынке</div></div>
+          <div class="f"><div class="n tnum">1500+</div><div class="c" data-ru="компаний зарегистрировано" data-ee="ettevõtet registreeritud">компаний зарегистрировано</div></div>
+          <div class="f"><div class="n tnum">3</div><div class="c" data-ru="представительства" data-ee="esindust">представительства</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + CONTACT -->
+  <section id="kontakty" class="cta">
+    <div class="wrap cta-grid">
+      <div class="cta-copy reveal">
+        <span class="kicker" style="color:var(--accent);font-weight:700;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;" data-ru="Контакты" data-ee="Kontakt">Контакты</span>
+        <h2 data-ru="Получите бесплатную консультацию" data-ee="Küsi tasuta konsultatsioon">Получите бесплатную консультацию</h2>
+        <p data-ru="Напишите пару строк о вашей задаче — регистрация, бухгалтерия или ликвидация. Ответим в течение одного рабочего дня." data-ee="Kirjuta paar rida oma vajadusest — registreerimine, raamatupidamine või likvideerimine. Vastame ühe tööpäeva jooksul.">Напишите пару строк о вашей задаче — регистрация, бухгалтерия или ликвидация. Ответим в течение одного рабочего дня.</p>
+        <ul class="cta-contact">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+3725520078" class="tnum">+372 552 00 78</a></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:info@sowana.ee">info@sowana.ee</a></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Karu tn 14-8, Tallinn 10120, Estonia</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-ru="Пн–Пт 10:00–19:00" data-ee="E–R 10:00–19:00" class="tnum">Пн–Пт 10:00–19:00</span></li>
+        </ul>
+      </div>
+
+      <form class="form-card reveal" id="contact-form" novalidate>
+        <div class="form-msg" id="form-msg" role="status">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          <span data-ru="Спасибо! Ваша заявка отправлена — мы свяжемся с вами в течение одного рабочего дня." data-ee="Aitäh! Sinu päring on saadetud — võtame ühendust ühe tööpäeva jooksul.">Спасибо! Ваша заявка отправлена — мы свяжемся с вами в течение одного рабочего дня.</span>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name" data-ru="Имя" data-ee="Nimi">Имя</label>
+            <input type="text" id="f-name" name="name" required autocomplete="name" />
+            <span class="form-err" data-ru="Пожалуйста, укажите имя." data-ee="Palun sisesta oma nimi.">Пожалуйста, укажите имя.</span>
+          </div>
+          <div class="field">
+            <label for="f-email" data-ru="E-mail" data-ee="E-post">E-mail</label>
+            <input type="email" id="f-email" name="email" required autocomplete="email" />
+            <span class="form-err" data-ru="Пожалуйста, укажите корректный e-mail." data-ee="Palun sisesta korrektne e-post.">Пожалуйста, укажите корректный e-mail.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-company" data-ru="Компания" data-ee="Ettevõte">Компания</label>
+          <input type="text" id="f-company" name="company" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="f-msg" data-ru="Сообщение" data-ee="Sõnum">Сообщение</label>
+          <textarea id="f-msg" name="message" rows="4" required></textarea>
+          <span class="form-err" data-ru="Напишите, пожалуйста, пару слов." data-ee="Palun kirjuta paar sõna.">Напишите, пожалуйста, пару слов.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" data-ru="Отправить" data-ee="Saada">Отправить</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><span class="dot" style="background:#7FA6FF;"></span>SOWANA</div>
+        <p class="nap">
+          Sowana OÜ<br />
+          <span data-ru="Рег. код 12275593" data-ee="Reg. kood 12275593" class="tnum">Рег. код 12275593</span><br />
+          Karu tn 14-8, Tallinn 10120, Estonia<br />
+          <a href="tel:+3725520078" class="tnum">+372 552 00 78</a> · <a href="mailto:info@sowana.ee">info@sowana.ee</a><br />
+          <span class="tnum">Лицензия FIU 000209</span><br />
+          <span data-ru="Часы работы: Пн–Пт 10:00–19:00" data-ee="Tööaeg: E–R 10:00–19:00" class="tnum">Часы работы: Пн–Пт 10:00–19:00</span>
+        </p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.68.24 2.68.24v2.95h-1.51c-1.49 0-1.95.92-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12z"/></svg></a>
+          <a href="#" aria-label="Telegram — @EstoniaSowana"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.91 3.79 20.3 20.84c-.25 1.21-.98 1.5-1.99.93l-5.5-4.05-2.65 2.55c-.3.3-.55.55-1.12.55l.4-5.65 10.28-9.28c.45-.4-.1-.62-.69-.22L6.07 13.25l-5.42-1.7c-1.18-.37-1.2-1.18.24-1.75L22.4 1.17c.98-.36 1.84.22 1.51 2.62z"/></svg></a>
+          <a href="#" aria-label="WhatsApp — +372 552 00 78"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 22h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37A9.86 9.86 0 0 1 2.1 12.06C2.1 6.6 6.55 2.15 12.06 2.15c2.65 0 5.14 1.04 7.01 2.91a9.82 9.82 0 0 1 2.9 7A9.94 9.94 0 0 1 12.05 22zM20.5 3.5A11.82 11.82 0 0 0 12.05 0C5.46 0 .1 5.35.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.63a11.9 11.9 0 0 0 5.81 1.48h.01c6.58 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.5-8.41z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 data-ru="Услуги" data-ee="Teenused">Услуги</h4>
+        <ul>
+          <li><a href="#uslugi" data-ru="Регистрация компаний" data-ee="Ettevõtete registreerimine">Регистрация компаний</a></li>
+          <li><a href="#uslugi" data-ru="Готовые компании" data-ee="Valmisettevõtted">Готовые компании</a></li>
+          <li><a href="#uslugi" data-ru="Бухгалтерское обслуживание" data-ee="Raamatupidamisteenus">Бухгалтерское обслуживание</a></li>
+          <li><a href="#uslugi" data-ru="Ликвидация компаний" data-ee="Ettevõtete likvideerimine">Ликвидация компаний</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-ru="Компания" data-ee="Ettevõte">Компания</h4>
+        <ul>
+          <li><a href="#ceny" data-ru="Цены" data-ee="Hinnad">Цены</a></li>
+          <li><a href="#kak-rabotaet" data-ru="Как это работает" data-ee="Kuidas töötab">Как это работает</a></li>
+          <li><a href="#o-nas" data-ru="О нас" data-ee="Meist">О нас</a></li>
+          <li><a href="#kontakty" data-ru="Контакты" data-ee="Kontakt">Контакты</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="tnum">© 2026 Sowana OÜ</span>
+      <span data-ru="Фото и видео: Unsplash, Pexels" data-ee="Fotod ja video: Unsplash, Pexels">Фото и видео: Unsplash, Pexels</span>
+      <a href="#privacy" data-ru="Политика конфиденциальности" data-ee="Privaatsuspoliitika">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Hero video: no motion for reduced-motion users (poster only) ---- */
+  var heroVideo = document.querySelector(".hero-media video");
+  if (heroVideo && reduceMotion) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+  }
+
+  /* ---- Language toggle (Russian default, Estonian secondary) ---- */
+  var lang = "ru";
+  var btnRu = document.getElementById("lang-ru");
+  var btnEe = document.getElementById("lang-ee");
+
+  function applyLang(l) {
+    lang = l;
+    document.documentElement.lang = l === "ee" ? "et" : "ru";
+    var nodes = document.querySelectorAll("[data-ru]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var txt = l === "ee" ? el.getAttribute("data-ee") : el.getAttribute("data-ru");
+      if (txt !== null) el.textContent = txt;
+    }
+    var imgs = document.querySelectorAll("[data-ru-alt]");
+    for (var j = 0; j < imgs.length; j++) {
+      var im = imgs[j];
+      var alt = l === "ee" ? im.getAttribute("data-ee-alt") : im.getAttribute("data-ru-alt");
+      if (alt !== null) im.setAttribute("alt", alt);
+    }
+    btnRu.setAttribute("aria-pressed", String(l === "ru"));
+    btnEe.setAttribute("aria-pressed", String(l === "ee"));
+    if (typeof recalc === "function") recalc();
+  }
+  btnRu.addEventListener("click", function () { applyLang("ru"); });
+  btnEe.addEventListener("click", function () { applyLang("ee"); });
+
+  /* ---- Scroll reveal ---- */
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (r) { r.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (r) { io.observe(r); });
+  }
+
+  /* ---- Count-up ---- */
+  var counters = document.querySelectorAll(".count");
+  function runCount(el) {
+    var target = parseFloat(el.getAttribute("data-target"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    if (reduceMotion) { el.textContent = target.toFixed(decimals); return; }
+    var dur = 1400, start = null;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = target * eased;
+      el.textContent = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = target.toFixed(decimals); // guarantee exact final value
+    }
+    requestAnimationFrame(frame);
+  }
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (c) { cio.observe(c); });
+  } else {
+    counters.forEach(function (c) {
+      var t = parseFloat(c.getAttribute("data-target"));
+      var d = parseInt(c.getAttribute("data-decimals") || "0", 10);
+      c.textContent = t.toFixed(d);
+    });
+  }
+
+  /* ---- Calculator ---- */
+  var volume = document.getElementById("volume");
+  var emp = document.getElementById("emp");
+  var empVal = document.getElementById("empval");
+  var complex = document.getElementById("complex");
+  var priceEl = document.getElementById("calc-price");
+  var pkgEl = document.getElementById("calc-pkg");
+  var curEl = document.getElementById("calc-cur");
+  var brBase = document.getElementById("br-base");
+  var brEmp = document.getElementById("br-emp");
+  var brComplex = document.getElementById("br-complex");
+  var EXTRA_EMP = 25; // € per employee over the first 2
+
+  var PACKAGES = {
+    mikro:    { name: "MIKRO", base: 60 },
+    mini:     { name: "MINI", base: 150 },
+    business: { name: "BUSINESS", base: 250 },
+    pro:      { name: "PRO", base: 390 }
+  };
+
+  function fmt(n) { return n.toLocaleString("ru-RU").replace(/ /g, " "); }
+
+  function recalc() {
+    var employees = parseInt(emp.value, 10);
+    empVal.textContent = employees;
+    var key = volume.value;
+
+    if (key === "custom") {
+      pkgEl.textContent = "PRO+";
+      curEl.style.display = "none";
+      priceEl.textContent = lang === "ee"
+        ? "alates 390 € — arvutatakse individuaalselt"
+        : "от 390 € — рассчитывается индивидуально";
+      priceEl.style.fontSize = "1.15rem";
+      brBase.textContent = "—";
+      brEmp.textContent = "—";
+      brComplex.textContent = "—";
+      return;
+    }
+
+    curEl.style.display = "";
+    priceEl.style.fontSize = "";
+
+    var pkg = PACKAGES[key];
+    var extraEmp = Math.max(0, employees - 2) * EXTRA_EMP;
+    var fee = pkg.base + extraEmp;
+    var complexAdd = 0;
+    if (complex.checked) {
+      var withComplex = Math.round(fee * 1.3 / 5) * 5;
+      complexAdd = withComplex - fee;
+      fee = withComplex;
+    } else {
+      fee = Math.round(fee / 5) * 5;
+    }
+
+    pkgEl.textContent = pkg.name;
+    priceEl.textContent = fmt(fee);
+    brBase.textContent = fmt(pkg.base) + " €";
+    brEmp.textContent = fmt(extraEmp) + " €";
+    brComplex.textContent = (complexAdd > 0 ? "+" : "") + fmt(complexAdd) + " €";
+  }
+  volume.addEventListener("change", recalc);
+  emp.addEventListener("input", recalc);
+  complex.addEventListener("change", recalc);
+  recalc();
+
+  /* ---- Contact form ---- */
+  var form = document.getElementById("contact-form");
+  var msg = document.getElementById("form-msg");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var valid = true;
+    var required = [
+      { id: "f-name" },
+      { id: "f-email" },
+      { id: "f-msg" }
+    ];
+    required.forEach(function (r) {
+      var input = document.getElementById(r.id);
+      var field = input.closest(".field");
+      var ok = input.value.trim() !== "";
+      if (r.id === "f-email" && ok) {
+        ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+      }
+      if (!ok) { field.classList.add("invalid"); valid = false; }
+      else { field.classList.remove("invalid"); }
+    });
+    if (!valid) { msg.classList.remove("show"); return; }
+    msg.classList.add("show");
+    form.querySelectorAll("input, textarea").forEach(function (i) { i.value = ""; });
+    msg.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  });
+  form.querySelectorAll("input, textarea").forEach(function (i) {
+    i.addEventListener("input", function () {
+      var f = i.closest(".field");
+      if (f && f.classList.contains("invalid") && i.value.trim() !== "") f.classList.remove("invalid");
+    });
+  });
+
+  /* init default language (Russian) */
+  applyLang("ru");
+
+  /* ---------- MOBILE MENU ---------- */
+  var menuBtn = document.getElementById("menu-btn");
+  var navEl = document.querySelector(".nav");
+  if (menuBtn && navEl) {
+    menuBtn.addEventListener("click", function () {
+      var open = navEl.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    navEl.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        navEl.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
